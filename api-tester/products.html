@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Products Test</title>
+  </head>
+  <body class="bg-gray-100 p-6">
+    <a href="index.html" class="text-blue-600 underline">← Back</a>
+    <h1 class="text-2xl font-bold mb-6">Products & Categories Test</h1>
+
+    <textarea
+      id="token"
+      class="border p-2 w-full h-20 mb-4"
+      placeholder="Paste token here"
+    ></textarea>
+
+    <!-- CREATE CATEGORY -->
+    <div class="bg-white p-6 rounded shadow mb-6">
+      <h2 class="font-semibold mb-2">Create Category</h2>
+      <input
+        id="catName"
+        class="border p-2 mb-2 w-full"
+        placeholder="Category Name"
+      />
+      <button
+        onclick="createCategory()"
+        class="bg-blue-600 text-white px-4 py-2 rounded"
+      >
+        Create
+      </button>
+      <pre id="catOutput" class="bg-gray-200 p-2 mt-4 h-32"></pre>
+    </div>
+
+    <!-- CREATE PRODUCT -->
+    <div class="bg-white p-6 rounded shadow">
+      <h2 class="font-semibold mb-2">Create Product</h2>
+      <input
+        id="prodName"
+        class="border p-2 mb-2 w-full"
+        placeholder="Product Name"
+      />
+      <input id="price" class="border p-2 mb-2 w-full" placeholder="Price" />
+      <input
+        id="categoryId"
+        class="border p-2 mb-2 w-full"
+        placeholder="Category ID"
+      />
+      <button
+        onclick="createProduct()"
+        class="bg-purple-600 text-white px-4 py-2 rounded"
+      >
+        Create
+      </button>
+      <pre id="prodOutput" class="bg-gray-200 p-2 mt-4 h-32"></pre>
+    </div>
+
+    <script>
+      const API = "http://localhost:3000/api";
+
+      async function createCategory() {
+        const res = await fetch(`${API}/categories`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + token.value,
+          },
+          body: JSON.stringify({ name: catName.value }),
+        });
+
+        catOutput.textContent = await res.text();
+      }
+
+      async function createProduct() {
+        const res = await fetch(`${API}/products`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + token.value,
+          },
+          body: JSON.stringify({
+            name: prodName.value,
+            price: price.value,
+            category: categoryId.value,
+          }),
+        });
+
+        prodOutput.textContent = await res.text();
+      }
+    </script>
+  </body>
+</html>

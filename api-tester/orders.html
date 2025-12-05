@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Orders Test</title>
+  </head>
+  <body class="bg-gray-100 p-6">
+    <a href="index.html" class="text-blue-600 underline">← Back</a>
+    <h1 class="text-2xl font-bold mb-6">Cart & Orders Test</h1>
+
+    <textarea
+      id="token"
+      class="border p-2 w-full h-20 mb-4"
+      placeholder="Paste token here"
+    ></textarea>
+
+    <!-- ADD TO CART -->
+    <div class="bg-white p-6 rounded shadow mb-6">
+      <h2 class="font-semibold mb-2">Add To Cart</h2>
+      <input
+        id="prodId"
+        class="border p-2 mb-2 w-full"
+        placeholder="Product ID"
+      />
+      <input
+        id="qty"
+        class="border p-2 mb-2 w-full"
+        placeholder="Quantity"
+        type="number"
+      />
+      <button
+        onclick="addToCart()"
+        class="bg-blue-600 text-white px-4 py-2 rounded"
+      >
+        Add
+      </button>
+      <pre id="cartOutput" class="bg-gray-200 p-2 mt-4 h-32"></pre>
+    </div>
+
+    <!-- CREATE ORDER -->
+    <div class="bg-white p-6 rounded shadow">
+      <h2 class="font-semibold mb-2">Create Order</h2>
+      <button
+        onclick="createOrder()"
+        class="bg-green-600 text-white px-4 py-2 rounded"
+      >
+        Create Order
+      </button>
+      <pre id="orderOutput" class="bg-gray-200 p-2 mt-4 h-32"></pre>
+    </div>
+
+    <script>
+      const API = "http://localhost:3000/api";
+
+      async function addToCart() {
+        const res = await fetch(`${API}/cart`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + token.value,
+          },
+          body: JSON.stringify({
+            productId: prodId.value,
+            quantity: qty.value,
+          }),
+        });
+
+        cartOutput.textContent = await res.text();
+      }
+
+      async function createOrder() {
+        const res = await fetch(`${API}/orders`, {
+          method: "POST",
+          headers: {
+            Authorization: "Bearer " + token.value,
+          },
+        });
+
+        orderOutput.textContent = await res.text();
+      }
+    </script>
+  </body>
+</html>

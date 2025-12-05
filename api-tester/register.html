@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Register Test</title>
+</head>
+<body class="bg-gray-100 p-6">
+
+  <a href="index.html" class="text-blue-600 underline">← Back</a>
+  <h1 class="text-2xl font-bold mb-4">Register Test</h1>
+
+  <div class="bg-white p-6 rounded shadow max-w-md">
+    <input id="name" class="border p-2 mb-2 w-full" placeholder="Name" />
+    <input id="email" class="border p-2 mb-2 w-full" placeholder="Email" />
+    <input id="password" class="border p-2 mb-4 w-full" placeholder="Password" />
+
+    <button onclick="register()" class="bg-blue-600 text-white px-4 py-2 rounded">Register</button>
+
+    <pre id="output" class="bg-gray-200 p-2 mt-4 h-40"></pre>
+  </div>
+
+  <script>
+    const API = "http://localhost:3000/api";
+
+    async function register() {
+      const res = await fetch(`${API}/auth/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.value,
+          email: email.value,
+          password: password.value
+        })
+      });
+
+      document.getElementById("output").textContent = await res.text();
+    }
+  </script>
+
+</body>
+</html>

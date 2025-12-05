@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Login Test</title>
+  </head>
+  <body class="bg-gray-100 p-6">
+    <a href="index.html" class="text-blue-600 underline">← Back</a>
+    <h1 class="text-2xl font-bold mb-4">Login Test</h1>
+
+    <div class="bg-white p-6 rounded shadow max-w-md">
+      <input id="email" class="border p-2 mb-2 w-full" placeholder="Email" />
+      <input
+        id="password"
+        class="border p-2 mb-4 w-full"
+        placeholder="Password"
+      />
+
+      <button
+        onclick="login()"
+        class="bg-green-600 text-white px-4 py-2 rounded"
+      >
+        Login
+      </button>
+
+      <textarea id="token" class="border p-2 mt-4 w-full h-20"></textarea>
+
+      <pre id="output" class="bg-gray-200 p-2 mt-4 h-40"></pre>
+    </div>
+
+    <script>
+      const API = "http://localhost:3000/api";
+
+      async function login() {
+        const res = await fetch(`${API}/auth/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: email.value,
+            password: password.value,
+          }),
+        });
+
+        const data = await res.json();
+        token.value = data.token || "";
+        output.textContent = JSON.stringify(data, null, 2);
+      }
+    </script>
+  </body>
+</html>
